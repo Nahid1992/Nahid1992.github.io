@@ -21,7 +21,7 @@ p{margin:0 0 1em}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
   backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:16px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.brand{font-family:"IBM Plex Sans","Inter",system-ui,sans-serif;font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.005em}
 .brand:hover{text-decoration:none;color:var(--accent)}
 .menu{display:flex;gap:4px;flex-wrap:wrap}
 .menu a{color:var(--muted);font-weight:500;font-size:15px;padding:8px 14px;border-radius:999px}
@@ -30,10 +30,10 @@ p{margin:0 0 1em}
 
 /* hero */
 .hero{padding:56px 0 36px;background:linear-gradient(180deg,var(--surface),var(--bg))}
-.hero .wrap{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
-.avatar{width:200px;height:200px;border-radius:50%;object-fit:cover;object-position:50% 38%;
+.hero .wrap{display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:center}
+.avatar{width:210px;height:210px;border-radius:50%;object-fit:cover;object-position:50% 38%;
   border:4px solid #fff;box-shadow:var(--shadow-hover)}
-.hero h1{font-size:40px;letter-spacing:-.02em;margin-bottom:6px}
+.hero h1{font-family:"IBM Plex Sans","Inter",system-ui,sans-serif;font-weight:700;font-size:40px;letter-spacing:-.015em;margin-bottom:8px}
 .hero .role{font-size:19px;color:var(--accent-ink);font-weight:600;margin-bottom:10px}
 .hero .lede{color:var(--muted);font-size:17px;max-width:680px;margin-bottom:18px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
@@ -201,3 +201,113 @@ a.ytthumb:hover::after{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
 .docstrip .go{flex:0 0 auto;width:18px;height:18px;color:#8a93a3;transition:.2s}
 .docstrip .doc:hover .go{color:var(--accent-ink);transform:translate(2px,-2px)}
 @media (max-width:760px){.docstrip{grid-template-columns:1fr;gap:12px}}
+
+/* Hero role lines: position, company, expertise */
+.role-pos{font-size:20px;font-weight:600;color:#593e80;line-height:1.25;margin-bottom:6px}
+.role-co{font-family:"IBM Plex Sans","Inter",system-ui,sans-serif;font-size:26px;font-weight:700;color:#8c46a3;letter-spacing:-.01em;line-height:1.2;margin-bottom:10px}
+.role-exp{margin-bottom:18px;color:#4c4f63;font-size:16px;font-weight:500;opacity:.8}
+
+/* Institution name colors (match each organization's brand) */
+.entry .org.inst a[href*="asm.com"]{color:#8c46a3}
+.entry .org.inst a[href*="asu.edu"]{color:#8c1d40}
+.entry .org.inst a[href*="intel.com"]{color:#0068b5}
+.entry .org.inst a[href*="utsa.edu"]{color:#d9531e}
+.entry .org.inst a[href*="bracu.ac.bd"]{color:#00529b}
+.role-co{display:flex;align-items:center;gap:10px}
+.role-co .co-icon{height:30px;width:auto;display:block}
+
+/* Hero button hover: color sweeps in left-to-right, then text/icon turn white */
+.hero .btn[href*="linkedin.com"],.hero .btn[href*="scholar.google"],.hero .btn[href*="github.com"]{
+  --fill:#2f6690;background-image:linear-gradient(var(--fill),var(--fill));background-repeat:no-repeat;background-position:left center;background-size:0% 100%;
+  transition:background-size .2s ease,border-color .2s ease,color .12s ease .04s,box-shadow .2s}
+.hero .btn[href*="scholar.google"]{--fill:#4895ef}
+.hero .btn[href*="github.com"]{--fill:#353535}
+.hero .btn[href*="linkedin.com"]:hover,.hero .btn[href*="scholar.google"]:hover,.hero .btn[href*="github.com"]:hover{background-size:100% 100%;border-color:var(--fill);color:#fff}
+.hero .btn[href*="linkedin.com"]:hover .bi,.hero .btn[href*="scholar.google"]:hover .bi,.hero .btn[href*="github.com"]:hover .bi{filter:brightness(0) invert(1);opacity:1}
+.hero .btn .bi{transition:opacity .12s ease .04s,filter .12s ease .04s}
+
+/* Download Resume: gradient + glow on hover (no motion) */
+.hero .btn.primary{background-image:linear-gradient(135deg,#2457d6,#3b6fe8);transition:box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+.hero .btn.primary:hover{background-image:linear-gradient(135deg,#1b43a8,#2f62dc);box-shadow:0 0 16px 2px rgba(36,87,214,.38)}
+/* Download Resume: one-time shine sweep on hover */
+.hero .btn.primary{position:relative;overflow:hidden}
+.hero .btn.primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);pointer-events:none}
+.hero .btn.primary:hover::after{left:130%;transition:left .55s ease}
+@media (prefers-reduced-motion:reduce){.hero .btn.primary::after{display:none}}
+
+/* Photo viewer (lightbox) */
+.lb[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  background:rgba(12,16,28,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .18s ease}
+.lb.open{opacity:1}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;max-width:92vw}
+.lb-fig img{max-width:90vw;max-height:80vh;object-fit:contain;border-radius:8px;background:#0b0e16;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.lb-fig figcaption{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;margin-top:12px;color:#e8ecf4;font-size:14.5px}
+.lb-meta{display:flex;align-items:center;gap:14px;color:#aab3c5;font-size:13px;white-space:nowrap}
+.lb-meta a{color:#cfd8ea;text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px}
+.lb-meta a:hover{background:rgba(255,255,255,.14);color:#fff}
+.lb-btn{position:absolute;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0;transition:background .15s}
+.lb-btn:hover{background:rgba(255,255,255,.26)}
+.lb-close{top:18px;right:20px;font-size:32px}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%);padding-bottom:3px}
+.lb-prev{left:20px}.lb-next{right:20px}
+@media (max-width:640px){.lb-prev,.lb-next{top:auto;bottom:18px;transform:none}.lb-prev{left:22%}.lb-next{right:22%}
+  .lb-fig img{max-height:70vh}.lb-fig figcaption{flex-direction:column;align-items:flex-start;gap:6px}}
+@media (prefers-reduced-motion:reduce){.lb{transition:none}}
+
+/* Guitarist spotlight (Music tab) */
+.spot-card{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;margin:26px 0 6px;padding:22px 24px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.spot-card .spot{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-hover)}
+.spot-card .spot img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.spot-card h3{margin:2px 0 8px;font-size:22px}
+.spot-card p{margin:0;color:var(--muted);max-width:720px;text-wrap:pretty}
+@media (max-width:700px){.spot-card{grid-template-columns:1fr;text-align:center}.spot-card .spot{max-width:240px;margin:0 auto}.spot-card p{margin:0 auto}}
+
+/* Band logo: stretch to match the text block (top of first line to bottom of icons) */
+.band-head > div > :first-child{margin-top:0}
+.band-head .social{margin-bottom:0}
+@media (min-width:861px){
+  .band-head{grid-template-columns:280px 1fr;align-items:stretch}
+  .band-head img.logo{height:100%;object-fit:contain;background:#121212;border:0}
+}
+.spot-card .eyebrow{font-size:22px;letter-spacing:0;text-transform:none;margin-bottom:8px}
+/* Guitarist card: photo height follows the text block */
+@media (min-width:701px){
+  .spot-card{grid-template-columns:180px 1fr;align-items:stretch}
+  .spot-card .spot{position:relative;min-height:190px}
+  .spot-card .spot img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:50% 6%}
+  .spot-card > div:last-child{align-self:center}
+}
+/* Guitarist: no box, just a thin line above and below */
+.spot-card{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:24px 0;margin:28px 0 10px}
+/* Guitarist: same column width, gap and text color as the band section above */
+@media (min-width:701px){.spot-card{grid-template-columns:280px 1fr;gap:32px}}
+.spot-card p{color:var(--ink)}
+/* Guitarist photo: shown whole (no crop), same height as the text, centered under the band logo column */
+@media (min-width:701px){
+  .spot-card .spot{position:relative;min-height:190px;box-shadow:none;overflow:visible;border-radius:0}
+  .spot-card .spot img{position:absolute;inset:auto;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;aspect-ratio:3/4;object-fit:contain;border-radius:12px;box-shadow:var(--shadow-hover)}
+}
+/* Guitarist photo: a bit larger, text centered beside it */
+@media (min-width:701px){.spot-card .spot{min-height:260px}}
+/* a bit more breathing room around the Guitarist section */
+.spot-card{margin:46px 0 22px}
+/* band logo: same soft shadow as the guitarist photo */
+.band-head img.logo{box-shadow:var(--shadow-hover)}
+.spot-card .eyebrow{color:#374151}
+/* Summary: match the hero title colors */
+.sum-co{color:#8c46a3}
+.sum-pos{color:#593e80}
+/* Timeline: secondary entries (awards, grants, reviewer roles, etc.) get the same dot in a lighter color */
+.tline li.minor:before{background:#b8c4d8}
+/* Timeline: current role gets a slightly larger dot with a slow pulsing ring */
+.tline li.now:before{width:12px;height:12px;left:-27px;top:6px;animation:tl-pulse 1.5s ease-out infinite}
+@keyframes tl-pulse{
+  0%{box-shadow:0 0 0 1px var(--line),0 0 0 0 rgba(36,87,214,.5)}
+  70%{box-shadow:0 0 0 1px var(--line),0 0 0 11px rgba(36,87,214,0)}
+  100%{box-shadow:0 0 0 1px var(--line),0 0 0 0 rgba(36,87,214,0)}
+}
+@media (prefers-reduced-motion:reduce){.tline li.now:before{animation:none;box-shadow:0 0 0 1px var(--line),0 0 0 5px rgba(36,87,214,.18)}}
